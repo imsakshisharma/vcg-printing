@@ -49,18 +49,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setDesignVersion("A")}
-              className={`cursor-pointer rounded px-3 py-1 font-semibold whitespace-nowrap transition ${
-                isA ? "bg-blue-600 text-white shadow-xs" : "text-slate-300 hover:text-white"
-              }`}
+              className={`cursor-pointer rounded px-3 py-1 font-semibold whitespace-nowrap transition ${isA ? "bg-blue-600 text-white shadow-xs" : "text-slate-300 hover:text-white"
+                }`}
             >
               Design A
             </button>
             <button
               type="button"
               onClick={() => setDesignVersion("B")}
-              className={`cursor-pointer rounded px-3 py-1 font-semibold whitespace-nowrap transition ${
-                !isA ? "bg-blue-600 text-white shadow-xs" : "text-slate-300 hover:text-white"
-              }`}
+              className={`cursor-pointer rounded px-3 py-1 font-semibold whitespace-nowrap transition ${!isA ? "bg-blue-600 text-white shadow-xs" : "text-slate-300 hover:text-white"
+                }`}
             >
               Design B
             </button>
@@ -78,26 +76,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2.5 sm:px-10">
           {/* Official VCG PRINTING & Signs Logo from vcgprinting.com */}
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-            <div className="overflow-hidden rounded-xs border border-slate-300 bg-black px-2 py-1 shadow-sm transition duration-300 group-hover:border-blue-600">
+          <Link href="/" className="group flex shrink-0 items-center">
+            <div className="overflow-hidden rounded-xs border border-slate-300 bg-black p-0.5 shadow-sm transition duration-300 group-hover:border-blue-600">
               <Image
                 src="/images/vcg-logo.jpg"
                 alt="VCG PRINTING & Signs Logo"
-                width={176}
+                width={192}
                 height={32}
                 priority
-                className="h-8 w-auto object-contain"
+                className="block h-8 w-auto object-contain"
               />
             </div>
           </Link>
 
           {/* Desktop Navigation */}
           <nav
-            className={`hidden items-center lg:flex ${
-              isA
-                ? "gap-0.5"
-                : "gap-0.5 rounded-full border border-slate-300 bg-white px-2 py-1 shadow-xs"
-            }`}
+            className={`hidden items-center lg:flex ${isA
+              ? "gap-0.5"
+              : "gap-0.5 rounded-full border border-slate-300 bg-white px-2 py-1 shadow-xs"
+              }`}
           >
             {navLinks.map((item) => {
               const active =
@@ -108,17 +105,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <div key={item.href} className="group static">
                     <Link
                       href={item.href}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${
-                        isA
-                          ? `vcg-link-underline ${
-                              active ? "text-blue-700" : "text-slate-800 hover:text-slate-950"
-                            }`
-                          : `rounded-full ${
-                              active
-                                ? "bg-blue-700 text-white"
-                                : "text-slate-800 hover:bg-slate-100 hover:text-slate-950"
-                            }`
-                      }`}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${isA
+                        ? `vcg-link-underline ${active ? "text-blue-700" : "text-slate-800 hover:text-slate-950"
+                        }`
+                        : `rounded-full ${active
+                          ? "bg-blue-700 text-white"
+                          : "text-slate-800 hover:bg-slate-100 hover:text-slate-950"
+                        }`
+                        }`}
                     >
                       {item.label}
                       <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
@@ -170,17 +164,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${
-                    isA
-                      ? `vcg-link-underline ${
-                          active ? "text-blue-700" : "text-slate-800 hover:text-slate-950"
-                        }`
-                      : `rounded-full ${
-                          active
-                            ? "bg-blue-700 text-white"
-                            : "text-slate-800 hover:bg-slate-100 hover:text-slate-950"
-                        }`
-                  }`}
+                  className={`px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition ${isA
+                    ? `vcg-link-underline ${active ? "text-blue-700" : "text-slate-800 hover:text-slate-950"
+                    }`
+                    : `rounded-full ${active
+                      ? "bg-blue-700 text-white"
+                      : "text-slate-800 hover:bg-slate-100 hover:text-slate-950"
+                    }`
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -192,18 +183,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <Link
               href="/customizer"
-              className={`inline-flex items-center gap-1.5 bg-[#1d4ed8] px-3.5 py-2 text-[11px] font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md ${
-                isA ? "rounded-xs" : "rounded-full px-4"
-              }`}
+              className={`inline-flex items-center gap-1.5 bg-[#1d4ed8] px-3.5 py-2 text-[11px] font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md ${isA ? "rounded-xs" : "rounded-full px-4"
+                }`}
             >
               <Paintbrush className="h-3.5 w-3.5" />
               Customize Sign
             </Link>
             <Link
               href="/checkout"
-              className={`bg-chrome-button border border-slate-300 px-3 py-2 text-[11px] font-bold tracking-wide whitespace-nowrap text-slate-900 uppercase transition duration-300 hover:border-slate-950 ${
-                isA ? "rounded-xs" : "rounded-full px-4"
-              }`}
+              className={`bg-chrome-button border border-slate-300 px-3 py-2 text-[11px] font-bold tracking-wide whitespace-nowrap text-slate-900 uppercase transition duration-300 hover:border-slate-950 ${isA ? "rounded-xs" : "rounded-full px-4"
+                }`}
             >
               ${pricing.depositAmount} Deposit
             </Link>
@@ -229,11 +218,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded px-3 py-2 text-sm font-semibold ${
-                    pathname === item.href
-                      ? "bg-blue-700 text-white"
-                      : "text-slate-800 hover:bg-slate-100"
-                  }`}
+                  className={`rounded px-3 py-2 text-sm font-semibold ${pathname === item.href
+                    ? "bg-blue-700 text-white"
+                    : "text-slate-800 hover:bg-slate-100"
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -259,13 +247,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto max-w-6xl px-6 py-14 sm:px-10">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <div className="inline-block overflow-hidden rounded-xs border border-slate-500/70 bg-black px-2 py-1 shadow">
+              <div className="inline-block overflow-hidden rounded-xs border border-slate-500/70 bg-black p-0.5 shadow">
                 <Image
                   src="/images/vcg-logo.jpg"
                   alt="VCG PRINTING & Signs"
-                  width={185}
-                  height={34}
-                  className="h-8 w-auto object-contain"
+                  width={192}
+                  height={32}
+                  className="block h-8 w-auto object-contain"
                 />
               </div>
               <p className="mt-3 text-sm font-semibold text-white">{COMPANY_INFO.name}</p>

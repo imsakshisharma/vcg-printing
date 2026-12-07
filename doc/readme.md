@@ -46,3 +46,8 @@
 - Input: Plain text pill directory on homepage looked unappealing, and client requested strictly the categories from the previous `vcgprinting.com` site plus newly requested categories (without extra invented categories).
 - Mission: Restore all 15 categories from `vcgprinting.com` (`Awnings`, `Banners`, `Blade Signs`, `Boat Wraps`, `Box Signs`, `Channel Letters`, `Digital/LED`, `Fleet Wraps`, `Monument Signs`, `National Brands`, `Neon Signs`, `Parking Lot`, `Retail Signs`, `Sandwich Boards`, `Windows`) plus all newly requested client categories (`Reverse Channel Letters`, `Billboards`, `Repair & Service`, `Real Estate Signs`, `Yard Signs`, `LED Digital Signage`, `Yacht Signs`, `Auto Dealerships`, `Apparel`, `Custom Fabrication & Welding`, `International Shipping`), remove unrequested categories, download additional real photos from `vcgprinting.com`, and replace the pill box with a full-bleed photographic `CategoryCarousel` component.
 - Execute: Updated `src/lib/vcg-data.ts`, `src/context/VcgContext.tsx`, `src/components/CategoryCarousel.tsx`, `src/app/page.tsx`, `src/components/SiteShell.tsx`, `src/app/signs/page.tsx`, `src/app/customizer/page.tsx`, and `src/app/admin/page.tsx`.
+
+## Version 1.7 (2026-12-07) - Centered and Cropped VCG Logo Image
+- Input: `public/images/vcg-logo.jpg` (`1040x134`) had 413px of blank trailing background on the right, making the logo look off-center and wide in the header.
+- Mission: Crop `public/images/vcg-logo.jpg` to `632x105` with symmetric margins around the artwork (`X=39..627, Y=31..104`) and tighten the logo badge padding in `src/components/SiteShell.tsx`.
+- Execute: Cropped `public/images/vcg-logo.jpg` and updated `src/components/SiteShell.tsx`.
