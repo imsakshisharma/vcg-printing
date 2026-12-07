@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useVcg } from "@/context/VcgContext";
-import { SIGN_TYPES } from "@/lib/vcg-data";
+import { COMPANY_INFO, SIGN_TYPES } from "@/lib/vcg-data";
 import { ProjectVisual } from "@/components/ProjectVisual";
 
 export default function SignDetailPage() {
@@ -64,7 +64,7 @@ export default function SignDetailPage() {
           <div className="mt-5 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="rounded bg-blue-600 px-3 py-1 text-[11px] font-bold tracking-widest text-white uppercase">
-                Dedicated Sign Division
+                {COMPANY_INFO.name} | {sign.group}
               </span>
               <h1
                 className={`mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl ${isA ? "font-display-a uppercase" : "font-display-b"
@@ -117,7 +117,7 @@ export default function SignDetailPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Wrench className="h-4 w-4 text-blue-700" />
-                    Local &amp; Nationwide Install Network
+                    {COMPANY_INFO.windRating} Wind Specs &amp; Global Crating
                   </div>
                 </div>
               </div>

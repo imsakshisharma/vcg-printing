@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { MapPin, Paintbrush, Search, X } from "lucide-react";
 import { useVcg } from "@/context/VcgContext";
-import { GalleryProject, SIGN_TYPES, SignCategorySlug } from "@/lib/vcg-data";
+import { COMPANY_INFO, GalleryProject, SIGN_TYPES, SignCategorySlug } from "@/lib/vcg-data";
 import { ProjectVisual } from "@/components/ProjectVisual";
 
 export default function GalleryPage() {
@@ -35,19 +35,19 @@ export default function GalleryPage() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="text-xs font-bold tracking-[0.22em] text-blue-700 uppercase">
-              Portfolio &amp; Fabrication Proof
+            <span className="text-xs font-bold tracking-[0.22em] text-orange-600 uppercase">
+              {COMPANY_INFO.name} | Portfolio &amp; Fabrication Proof
             </span>
             <h1
               className={`mt-2 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl ${
                 isA ? "font-display-a uppercase" : "font-display-b"
               }`}
             >
-              Categorized Commercial Sign Gallery
+              Categorized Commercial &amp; Marine Gallery
             </h1>
             <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Explore completed channel letters, monument signs, corridor pylons, dimensional
-              lettering, fleet wraps, and interior ADA wayfinding installations across the country.
+              Explore completed channel and reverse channel letters, 170+ MPH monuments, LED
+              digital signs, boat wraps, yacht lettering, and fleet graphics from {COMPANY_INFO.name}.
             </p>
           </div>
           <Link
@@ -73,7 +73,7 @@ export default function GalleryPage() {
             >
               All Projects ({projects.length})
             </button>
-            {SIGN_TYPES.map((st) => {
+            {SIGN_TYPES.filter((st) => projects.some((p) => p.category === st.slug)).map((st) => {
               const count = projects.filter((p) => p.category === st.slug).length;
               return (
                 <button

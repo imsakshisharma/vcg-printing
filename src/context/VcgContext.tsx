@@ -52,11 +52,11 @@ interface VcgContextValue {
 const VcgContext = createContext<VcgContextValue | undefined>(undefined);
 
 const STORAGE_KEYS = {
-  version: "vcg_demo_design_version_v1",
-  projects: "vcg_demo_projects_v1",
-  pricing: "vcg_demo_pricing_v1",
-  orders: "vcg_demo_orders_v1",
-  draft: "vcg_demo_customizer_draft_v1",
+  version: "vcg_demo_design_version_v3",
+  projects: "vcg_demo_projects_v3",
+  pricing: "vcg_demo_pricing_v3",
+  orders: "vcg_demo_orders_v3",
+  draft: "vcg_demo_customizer_draft_v3",
 };
 
 export function VcgProvider({ children }: { children: React.ReactNode }) {

@@ -14,7 +14,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { useVcg } from "@/context/VcgContext";
-import { calculateEstimate, OrderSubmission, SIGN_TYPES } from "@/lib/vcg-data";
+import { calculateEstimate, COMPANY_INFO, OrderSubmission, SIGN_TYPES } from "@/lib/vcg-data";
 
 export default function CheckoutPage() {
   const { designVersion, pendingDraft, pricing, addOrder, setPendingDraft } = useVcg();
@@ -141,12 +141,13 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <p className="mt-4 text-sm text-slate-600">
-              Thank you, <strong>{confirmedOrder.customerName}</strong>. Your $
-              {confirmedOrder.depositPaid}.00 queue reservation for{" "}
-              <strong>{confirmedOrder.companyName}</strong> has been added to the VCG Printing
-              production queue via <strong>{confirmedOrder.paymentMethod}</strong>.
-            </p>
+              <div className="mt-2 text-sm text-slate-600">
+                Thank you, <strong>{confirmedOrder.customerName}</strong>. Your $
+                {confirmedOrder.depositPaid}.00 queue reservation for{" "}
+                <strong>{confirmedOrder.companyName}</strong> has been added to the{" "}
+                {COMPANY_INFO.name} production queue via{" "}
+                <strong>{confirmedOrder.paymentMethod}</strong>.
+              </div>
 
             {confirmedOrder.zelleReference && (
               <div className="mt-4 rounded border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
@@ -469,9 +470,9 @@ export default function CheckoutPage() {
                         verification:
                       </p>
                       <ul className="mt-2 space-y-1 font-mono text-[11px] text-slate-800">
-                        <li>Zelle Recipient: VCG Printing Commercial LLC</li>
-                        <li>Zelle Email: payments@vcgprinting.com</li>
-                        <li>Zelle Phone: (800) 555-0192</li>
+                        <li>Zelle Recipient: {COMPANY_INFO.name}</li>
+                        <li>Zelle Email: {COMPANY_INFO.zelleEmail}</li>
+                        <li>Zelle Phone: {COMPANY_INFO.phone}</li>
                       </ul>
                     </div>
                   </div>

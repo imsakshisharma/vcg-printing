@@ -123,7 +123,7 @@ export default function AdminPanelPage() {
       featured: true,
       summary:
         newSummary.trim() ||
-        "Custom commercial signage fabricated and installed by VCG Printing.",
+        "Custom commercial signage fabricated and installed by VCG PRINTING & Signs.",
       materials: newMaterials.trim() || "Architectural Aluminum & UL LED",
       illumination: catSpec.illuminationSupport ? "Front-Lit LED" : "Non-Illuminated",
       imageUrl: catSpec.imageUrl,
@@ -137,13 +137,13 @@ export default function AdminPanelPage() {
         signKind:
           newCategory === "monument-signs"
             ? "monument"
-            : newCategory === "pylon-signs"
+            : newCategory === "billboards"
               ? "pylon"
-              : newCategory === "dimensional-letters"
+              : newCategory === "neon-signs" || newCategory === "led-digital-signage"
                 ? "dimensional"
-                : newCategory === "fleet-wraps"
+                : newCategory === "fleet-wraps" || newCategory === "boat-wraps"
                   ? "fleet"
-                  : newCategory === "interior-ada-signs"
+                  : newCategory === "retail-signs"
                     ? "interior"
                     : "channel",
       },
@@ -175,7 +175,7 @@ export default function AdminPanelPage() {
                 isA ? "font-display-a uppercase" : "font-display-b"
               }`}
             >
-              VCG Staff Admin Panel &amp; Fabrication Queue
+              VCG PRINTING &amp; Signs Staff Admin Panel &amp; Queue
             </h1>
             <p className="mt-2 text-sm text-slate-600">
               Manage deposit submissions, verify Zelle bank references, download uploaded logos,

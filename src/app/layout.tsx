@@ -4,9 +4,9 @@ import { VcgProvider } from "@/context/VcgContext";
 import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
-  title: "VCG Printing | Commercial & Architectural Signage",
+  title: "VCG PRINTING & Signs | Commercial Signs, Wraps, LED & Apparel",
   description:
-    "National and local commercial signage fabrication, 2D sign customizer, categorized project gallery, and queue deposit checkout for VCG Printing.",
+    "VCG PRINTING & Signs (Oakland Park, FL) - Commercial signs rated to 170+ MPH wind loads, LED digital billboards, boat wraps, yacht signs, fleet wraps, embroidery, custom welding, and international shipping.",
 };
 
 export default function RootLayout({

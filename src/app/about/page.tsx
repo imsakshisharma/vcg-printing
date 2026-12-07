@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Award, Building2, CheckCircle2, Compass, ShieldCheck, Truck } from "lucide-react";
 import { useVcg } from "@/context/VcgContext";
+import { COMPANY_INFO } from "@/lib/vcg-data";
 
 export default function AboutPage() {
   const { designVersion } = useVcg();
@@ -15,29 +16,29 @@ export default function AboutPage() {
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold tracking-[0.22em] text-blue-700 uppercase">
-              About VCG Printing
+            <span className="text-xs font-bold tracking-[0.22em] text-orange-600 uppercase">
+              About {COMPANY_INFO.name}
             </span>
             <h1
               className={`mt-2 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl ${
                 isA ? "font-display-a uppercase" : "font-display-b"
               }`}
             >
-              Commercial Sign Engineering Built for Local &amp; National Scale
+              {COMPANY_INFO.tagline}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              VCG Printing combines structural signage fabrication, large-format fleet graphics, and
-              disciplined project management. Whether outfitting a single retail storefront or
-              coordinating a 30-location commercial rollout, we control quality from shop drawing to
-              final crane installation.
+              Located at {COMPANY_INFO.address}, {COMPANY_INFO.name} ({COMPANY_INFO.legalName})
+              handles design, CNC routing, structural TIG/MIG welding, vehicle and boat wraps,
+              marine yacht lettering, LED digital billboards, apparel embroidery, and international
+              export crating under one roof.
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
+            <div className="bg-chrome-bezel overflow-hidden rounded-xl p-2">
               <div className="relative h-64 w-full overflow-hidden rounded-lg">
                 <Image
-                  src="/images/dimensional-letters.jpg"
-                  alt="VCG Printing Architectural Lobby Signage"
+                  src="/images/vcg-chrome-sign.png"
+                  alt="VCG PRINTING & Signs Chrome Cabinet"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -51,32 +52,32 @@ export default function AboutPage() {
           {[
             {
               icon: ShieldCheck,
-              title: "UL 48 Certified Shop",
-              desc: "Every illuminated channel, monument, and pylon cabinet is built to national electrical standards.",
+              title: "UL 48 & 170+ MPH Rated",
+              desc: "Engineered for strict South Florida HVHZ 170+ MPH coastal hurricane wind codes and UL 48 electrical inspections.",
             },
             {
               icon: Compass,
-              title: "Permits & Engineering",
-              desc: "City code checks, landlord sign criteria packages, and PE-stamped structural drawings.",
+              title: "In-House Welding & Permits",
+              desc: "Structural aluminum/steel welding, CNC routing, landlord criteria packages, and stamped engineering.",
             },
             {
               icon: Truck,
-              title: "Nationwide Fleet & Shipping",
-              desc: "Dedicated crating and vetted regional installation partners across all 50 states.",
+              title: "International One-Stop Shop",
+              desc: "Local bucket-truck installs, marine dockside yacht crews, and ISPM-15 export crating shipped worldwide.",
             },
             {
               icon: Award,
-              title: "Royal Blue & Silver Precision",
-              desc: "Automotive-grade polyurethane coatings and 3M cast vinyl built for long-term exposure.",
+              title: "Chrome, Marine & Apparel",
+              desc: "316 stainless yacht signs, 3M boat/fleet wraps, embroidery, screen printing, and dye sublimation.",
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="group rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-md"
+                className="bg-chrome-bezel group rounded-xl p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-blue-700 transition group-hover:bg-blue-700 group-hover:text-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-950 text-white transition group-hover:bg-blue-700">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h2 className="mt-4 text-base font-bold text-slate-950">{item.title}</h2>
@@ -86,7 +87,7 @@ export default function AboutPage() {
           })}
         </div>
 
-        <div className="mt-12 rounded-xl border border-slate-200 bg-white p-8 shadow-xs">
+        <div className="bg-chrome-bezel mt-12 rounded-xl p-8">
           <div className="grid gap-8 md:grid-cols-2">
             <div>
               <h2 className="flex items-center gap-2 text-xl font-bold text-slate-950">
@@ -95,11 +96,11 @@ export default function AboutPage() {
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-700">
                 {[
-                  "Commercial Real Estate & Multi-Tenant Retail Plazas",
-                  "Healthcare Campuses, Clinics & Dental Groups",
-                  "Logistics, Warehousing & Fleet Service Contractors",
-                  "Hospitality, Restaurants & Multi-Unit Franchises",
-                  "Corporate Offices, Financial Institutions & Law Firms",
+                  "Auto Dealerships, Automakers and Commercial Service Fleets",
+                  "Marine Shipyards, Superyachts, Charter Boats and Marinas",
+                  "Commercial Plazas, Real Estate Developers and Billboards",
+                  "Healthcare Towers, Restaurants, Lounges and Retail Chains",
+                  "International Caribbean Resorts and Worldwide Retail Rollouts",
                 ].map((ind) => (
                   <li key={ind} className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-700" />
@@ -109,29 +110,29 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl bg-gradient-to-br from-[#0f172a] to-[#1e3a8a] p-6 text-white">
+            <div className="bg-chrome-dark flex flex-col justify-between rounded-xl p-6 text-white">
               <div>
-                <div className="text-xs font-bold tracking-widest text-blue-300 uppercase">
-                  Start Your Project Today
+                <div className="text-xs font-bold tracking-widest text-orange-400 uppercase">
+                  {COMPANY_INFO.motto}
                 </div>
                 <h3 className="mt-2 text-2xl font-extrabold">
                   Visualize Your Sign in 60 Seconds
                 </h3>
-                <p className="mt-2 text-sm text-blue-100">
-                  Use our browser-based 2D customizer to preview your logo, calculate a budget
-                  estimate, and lock your queue slot.
+                <p className="mt-2 text-sm text-slate-200">
+                  Use our browser 2D customizer to preview your logo, calculate an estimate, and
+                  lock your fabrication queue slot.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/customizer"
-                  className="rounded bg-white px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-blue-50"
+                  className="rounded bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-500"
                 >
                   Open Sign Customizer
                 </Link>
                 <Link
                   href="/gallery"
-                  className="rounded border border-white/40 px-5 py-2.5 text-xs font-bold text-white hover:bg-white/10"
+                  className="bg-chrome-button rounded px-5 py-2.5 text-xs font-bold text-slate-950"
                 >
                   View Completed Work
                 </Link>
